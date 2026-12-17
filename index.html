@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Note for You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: linear-gradient(160deg, #faf6f4 0%, #f1e4e1 100%);
+      font-family: 'Inter', sans-serif;
+      color: #3a2e2c;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Subtle floating roses */
+    .rose-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .rose {
+      position: absolute;
+      font-size: 1.4rem;
+      opacity: 0.16;
+      animation: drift 14s infinite linear;
+    }
+    @keyframes drift {
+      0% { transform: translateY(105vh) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.18; }
+      85% { opacity: 0.18; }
+      100% { transform: translateY(-10vh) rotate(180deg); opacity: 0; }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 480px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(154, 102, 102, 0.18);
+      border-radius: 20px;
+      padding: 40px 32px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(80, 48, 46, 0.08);
+      transition: all 0.5s ease;
+    }
+
+    .icon {
+      font-size: 2.2rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: #5a2a2d;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: #7c6866;
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+
+    button {
+      background: #6d3136;
+      color: #fff;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.15s ease;
+    }
+
+    button:hover {
+      background: #572529;
+      transform: translateY(-1px);
+    }
+
+    .message-box {
+      display: none;
+      text-align: left;
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    .message-box p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      line-height: 1.7;
+      color: #3a2e2c;
+      margin-bottom: 18px;
+    }
+
+    .divider {
+      text-align: center;
+      margin: 24px 0 8px;
+      font-size: 1.2rem;
+      letter-spacing: 0.4rem;
+      opacity: 0.85;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.82rem;
+      color: #8c7775;
+      margin-top: 12px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="rose-bg" id="roseBg"></div>
+
+  <main class="card">
+    <div id="cover">
+      <span class="icon" aria-hidden="true">🌹</span>
+      <h1>I owe you an apology</h1>
+      <p class="subtitle">There is no pressure to reply. There is just something I wanted you to hear from me.</p>
+      <button onclick="openNote()">Read Note</button>
+    </div>
+
+    <div id="note" class="message-box">
+      <p>
+        I have been thinking about how the conversation went earlier today because of me, and I owe you a proper apology. I am truly sorry for accusing you of lying.
+      </p>
+      <p>
+        You did not deserve to have your honesty questioned, especially by me. I can only imagine how hurtful that was, and I regret it deeply. You deserved patience and trust, and I did not give you that.
+      </p>
+      <p>
+        I take full responsibility for how I handled it. I am not writing to ask for anything or to change how things are. I just wanted you to know that I am sincerely sorry, and that I hope you are happy and well.
+      </p>
+      <div class="divider" aria-hidden="true">🌹 🌹 🌹</div>
+      <p class="footer-note">Take care of yourself.</p>
+    </div>
+  </main>
+
+  <script>
+    function openNote() {
+      document.getElementById('cover').style.display = 'none';
+      document.getElementById('note').style.display = 'block';
+    }
+
+    // Create subtle drifting roses
+    const roseBg = document.getElementById('roseBg');
+    for (let i = 0; i < 12; i++) {
+      const el = document.createElement('span');
+      el.className = 'rose';
+      el.textContent = '🌹';
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.animationDuration = (12 + Math.random() * 10) + 's';
+      el.style.animationDelay = (Math.random() * 10) + 's';
+      el.style.fontSize = (1 + Math.random() * 0.9) + 'rem';
+      roseBg.appendChild(el);
+    }
+  </script>
+</body>
+</html>
